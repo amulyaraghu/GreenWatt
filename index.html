@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenWatt | Energy Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">⚡ GreenWatt</div>
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#appliances">Appliances</a>
+        <a href="#tips">Energy Tips</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <p class="tagline">SMART ENERGY • GREENER FUTURE</p>
+        <h1>Track Energy.<br><span>Save Electricity.</span></h1>
+        <p>Monitor your electricity consumption, estimate your bills
+           and take a step towards a sustainable future.</p>
+        <a href="#appliances" class="hero-btn">Start Tracking →</a>
+    </div>
+    <div class="hero-icon">🌱</div>
+</section>
+
+<main class="container" id="dashboard">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">YOUR ENERGY OVERVIEW</p>
+            <h2>Dashboard</h2>
+        </div>
+        <span class="live-label">● Live calculations</span>
+    </div>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <p>Daily Consumption</p>
+            <h2 id="dailyUnits">0.00</h2>
+            <small>kWh / day</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <p>Monthly Consumption</p>
+            <h2 id="monthlyUnits">0.00</h2>
+            <small>Units / month</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">₹</div>
+            <p>Estimated Monthly Bill</p>
+            <h2 id="monthlyBill">₹0</h2>
+            <small>Estimated cost</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🌍</div>
+            <p>Carbon Emissions</p>
+            <h2 id="carbon">0.00</h2>
+            <small>kg CO₂ / month</small>
+        </div>
+    </section>
+
+    <section class="content-grid">
+
+        <div class="panel" id="appliances">
+            <div class="panel-heading">
+                <div>
+                    <p class="tagline">MANAGE YOUR DEVICES</p>
+                    <h2>Add Appliance</h2>
+                </div>
+                <span>➕</span>
+            </div>
+
+            <form id="applianceForm">
+                <label>Appliance Name</label>
+                <input type="text" id="applianceName"
+                       placeholder="e.g. Ceiling Fan" required>
+
+                <div class="form-row">
+                    <div>
+                        <label>Power (Watts)</label>
+                        <input type="number" id="wattage"
+                               placeholder="75" min="1" required>
+                    </div>
+                    <div>
+                        <label>Hours per day</label>
+                        <input type="number" id="hours"
+                               placeholder="8" min="0.1" max="24"
+                               step="0.1" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    + Add Appliance
+                </button>
+            </form>
+
+            <div class="tariff">
+                <label>Electricity rate (₹ per unit)</label>
+                <input type="number" id="rate" value="7"
+                       min="0" step="0.01">
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="tagline">ENERGY BREAKDOWN</p>
+                    <h2>Appliance Usage</h2>
+                </div>
+                <span>📈</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="usageChart"></canvas>
+            </div>
+            <p class="chart-note">Daily electricity consumption by appliance.</p>
+        </div>
+
+    </section>
+
+    <section class="panel appliance-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="tagline">YOUR REGISTERED DEVICES</p>
+                <h2>My Appliances</h2>
+            </div>
+            <button class="secondary-btn" id="clearAll">Clear All</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Appliance</th>
+                        <th>Power</th>
+                        <th>Hours/day</th>
+                        <th>Daily Units</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="applianceList">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No appliances added yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="simulator panel">
+        <div>
+            <p class="tagline">SAVE MORE ENERGY</p>
+            <h2>Energy Saving Simulator 🌿</h2>
+            <p>What if you reduce your daily electricity usage?</p>
+        </div>
+
+        <div class="simulator-input">
+            <label>Reduce usage by <strong id="savingValue">20%</strong></label>
+            <input type="range" id="savingRange"
+                   min="0" max="80" value="20">
+        </div>
+
+        <div class="saving-result">
+            <div>
+                <small>Monthly units saved</small>
+                <h2 id="savedUnits">0.00</h2>
+            </div>
+            <div>
+                <small>Estimated money saved</small>
+                <h2 id="savedMoney">₹0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel tips-panel" id="tips">
+        <p class="tagline">SMALL STEPS, BIG IMPACT</p>
+        <h2>Smart Energy Saving Tips</h2>
+
+        <div class="tips-grid">
+            <div class="tip">
+                <span>💡</span>
+                <h3>Switch Off Lights</h3>
+                <p>Turn off lights and fans whenever they are not needed.</p>
+            </div>
+            <div class="tip">
+                <span>❄️</span>
+                <h3>Use AC Wisely</h3>
+                <p>Set your AC to an energy-efficient temperature.</p>
+            </div>
+            <div class="tip">
+                <span>🔌</span>
+                <h3>Unplug Devices</h3>
+                <p>Disconnect chargers and electronics when not in use.</p>
+            </div>
+            <div class="tip">
+                <span>🌞</span>
+                <h3>Use Natural Light</h3>
+                <p>Make maximum use of daylight instead of artificial lighting.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h2>⚡ GreenWatt</h2>
+    <p>Save Energy Today, Secure Tomorrow.</p>
+    <small>Environmental Sustainability Project | 2026</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
